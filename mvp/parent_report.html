@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ManoCatch Guardian — Parent Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Crimson+Pro:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --indigo:    #6366F1;
+    --violet:    #7C3AED;
+    --navy:      #1A1F3D;
+    --cream:     #FFF8F0;
+    --coral:     #FF6B5A;
+    --mint:      #4ECDC4;
+    --gold:      #FFD93D;
+    --gray:      #8E8EA0;
+    --t1:        #3B82F6;
+    --t2:        #F59E0B;
+    --t3:        #EF4444;
+    --t4:        #BE123C;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family:'Outfit', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ─────────────────────────────────── */
+  .hero {
+    background:
+      radial-gradient(ellipse at 15% 85%, rgba(99,102,241,0.18) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 15%, rgba(124,58,237,0.14) 0%, transparent 55%),
+      var(--navy);
+    padding: 3rem 2rem 3.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(255,248,240,0.1);
+    border: 1px solid rgba(255,248,240,0.2);
+    color: rgba(255,248,240,0.8);
+    padding: 0.45rem 1.2rem;
+    border-radius: 100px;
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeDown 0.7s ease-out;
+  }
+  .hero-badge .dot {
+    width: 7px; height: 7px; background: var(--mint);
+    border-radius: 50%; animation: pulse 2s infinite;
+  }
+
+  .hero-title {
+    font-size: clamp(3rem, 9vw, 6rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: #fff;
+    animation: fadeUp 0.7s ease-out 0.15s both;
+  }
+  .hero-title span { color: #c7d2fe; }
+
+  .hero-sub {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    color: rgba(255,248,240,0.5);
+    margin-top: 0.4rem;
+    animation: fadeUp 0.7s ease-out 0.25s both;
+  }
+
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.4rem 1.1rem;
+    border-radius: 100px;
+    font-size: 0.82rem; font-weight: 700;
+    margin-top: 1.25rem;
+    animation: fadeUp 0.7s ease-out 0.4s both;
+  }
+  .status-pip {
+    width: 8px; height: 8px; border-radius: 50%;
+    flex-shrink: 0; animation: pulse 2s infinite;
+  }
+
+  .meta-bar {
+    display: inline-flex; align-items: center; gap: 1rem;
+    margin-top: 1rem;
+    background: rgba(255,248,240,0.08);
+    border: 1px solid rgba(255,248,240,0.15);
+    padding: 0.5rem 1.4rem;
+    border-radius: 100px;
+    font-size: 0.82rem; color: rgba(255,248,240,0.6);
+    animation: fadeUp 0.7s ease-out 0.55s both;
+  }
+  .meta-bar strong { color: #fff; }
+
+  /* ── TRUST BAR ────────────────────────────── */
+  .trust-bar {
+    background: #fff;
+    border-bottom: 1px solid rgba(26,31,61,0.07);
+    padding: 1.1rem 2rem;
+    display: flex; justify-content: center; align-items: center;
+    flex-wrap: wrap; gap: 2rem;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.82rem; font-weight: 500; color: var(--gray);
+  }
+  .trust-logo {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.78rem; font-weight: 700; color: #334155;
+    border-left: 1.5px solid #e2e8f0;
+    padding-left: 2rem;
+  }
+  .trust-logo:first-of-type { border-left: none; padding-left: 0; }
+
+  /* ── SECTION WRAPPER ──────────────────────── */
+  .section-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 3.5rem 2rem;
+  }
+
+  .section-label {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--indigo);
+    margin-bottom: 1.25rem;
+  }
+
+  /* ── PHILOSOPHY BANNER ────────────────────── */
+  .philosophy-section {
+    background: var(--cream);
+    padding: 3.5rem 2rem 2rem;
+  }
+  .philosophy-inner {
+    max-width: 960px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+    align-items: start;
+  }
+  .philosophy-inner h2 {
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 800; line-height: 1.2;
+    letter-spacing: -0.02em;
+    grid-column: 1 / -1;
+    margin-bottom: 0.25rem;
+  }
+  .philosophy-inner h2 .hl {
+    background: linear-gradient(120deg, var(--gold) 0%, var(--gold) 100%);
+    background-size: 100% 35%; background-position: 0 88%; background-repeat: no-repeat;
+    padding: 0 0.1em;
+  }
+  .philosophy-inner p {
+    font-size: 1rem; color: #475569; line-height: 1.75;
+  }
+  .philosophy-inner .phil-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    margin-top: 1rem;
+    background: var(--navy); color: var(--cream);
+    font-size: 0.82rem; font-weight: 700;
+    padding: 0.6rem 1.3rem; border-radius: 100px;
+    text-decoration: none; letter-spacing: 0.03em;
+    transition: all 0.2s;
+  }
+  .philosophy-inner .phil-link:hover { background: var(--indigo); }
+
+  /* ── STATS ────────────────────────────────── */
+  .stats-section { background: #fff; }
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(5,1fr); gap: 1.25rem;
+  }
+  .stat-card {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 1.75rem 1.25rem;
+    text-align: center;
+    border-top: 4px solid transparent;
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: fadeUp 0.6s ease-out both;
+  }
+  .stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(26,31,61,0.1); }
+  .stat-card .n { font-size: 3rem; font-weight: 900; line-height: 1; margin-bottom: 0.4rem; }
+  .stat-card .l { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+  .stat-card .sub { font-size: 0.7rem; color: var(--gray); margin-top: 0.2rem; }
+  .stat-card.t1  { border-top-color: var(--t1); } .stat-card.t1 .n,.stat-card.t1 .l { color: var(--t1); }
+  .stat-card.t2  { border-top-color: var(--t2); } .stat-card.t2 .n,.stat-card.t2 .l { color: var(--t2); }
+  .stat-card.t3  { border-top-color: var(--t3); } .stat-card.t3 .n,.stat-card.t3 .l { color: var(--t3); }
+  .stat-card.t4  { border-top-color: var(--t4); } .stat-card.t4 .n,.stat-card.t4 .l { color: var(--t4); }
+  .stat-card.tng { border-top-color: #dc2626; }   .stat-card.tng .n,.stat-card.tng .l { color: #dc2626; }
+  .stat-card:nth-child(1){animation-delay:0.1s} .stat-card:nth-child(2){animation-delay:0.2s}
+  .stat-card:nth-child(3){animation-delay:0.3s} .stat-card:nth-child(4){animation-delay:0.4s}
+  .stat-card:nth-child(5){animation-delay:0.5s}
+
+  /* ── ENGAGEMENT ALERT BANNER ─────────────── */
+  .engagement-alert {
+    background: linear-gradient(135deg, #450a0a, #7f1d1d);
+    border-bottom: 2px solid rgba(239,68,68,0.4);
+    padding: 1.5rem 2rem;
+  }
+  .engagement-alert-inner {
+    max-width: 960px; margin: 0 auto;
+    display: flex; align-items: flex-start; gap: 1.25rem;
+  }
+  .ea-icon { font-size: 2rem; line-height: 1; flex-shrink: 0; animation: pulse 1.8s infinite; }
+  .ea-text strong {
+    display: block; font-size: 1rem; font-weight: 800;
+    color: #fecaca; margin-bottom: 0.35rem; letter-spacing: -0.01em;
+  }
+  .ea-text p { font-size: 0.88rem; color: rgba(254,202,202,0.75); line-height: 1.65; }
+  .ea-text .ea-types { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+  .ea-type-pill {
+    background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.4);
+    color: #fca5a5; padding: 0.2rem 0.7rem;
+    border-radius: 100px; font-size: 0.72rem; font-weight: 700;
+  }
+
+  /* ── TREND CHART ──────────────────────────── */
+  .trend-section { background: var(--cream); padding: 3rem 2rem; }
+  .trend-inner { max-width: 960px; margin: 0 auto; }
+  .trend-inner h2 {
+    font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800;
+    letter-spacing: -0.02em; margin-bottom: 0.35rem;
+  }
+  .trend-inner .trend-sub { font-size: 0.9rem; color: #475569; margin-bottom: 1.5rem; }
+  .chart-wrap {
+    background: #fff;
+    border-radius: 20px;
+    padding: 1.5rem 1.75rem 1rem;
+    box-shadow: 0 4px 24px rgba(26,31,61,0.06);
+    overflow: hidden;
+  }
+  .chart-legend {
+    display: flex; gap: 1.5rem; margin-bottom: 1rem; flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 0.4rem;
+    font-size: 0.78rem; font-weight: 600; color: #475569;
+  }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+  /* ── HOW WE CLASSIFY ──────────────────────── */
+  .classify-section {
+    background: var(--navy);
+    color: var(--cream);
+    padding: 4rem 2rem;
+    position: relative; overflow: hidden;
+  }
+  .classify-section::before {
+    content:''; position:absolute; top:-40%; left:-20%;
+    width:200%; height:200%;
+    background: radial-gradient(circle at 65% 45%, rgba(99,102,241,0.1) 0%, transparent 45%);
+    pointer-events:none;
+  }
+  .classify-inner { max-width:960px; margin:0 auto; }
+  .classify-inner .section-label { color: var(--mint); }
+  .classify-inner h2 {
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    font-weight: 800; line-height: 1.2;
+    margin-bottom: 0.5rem; letter-spacing: -0.02em;
+  }
+  .classify-inner .sub {
+    font-size: 0.95rem; color: rgba(255,248,240,0.55);
+    max-width: 520px; line-height: 1.7; margin-bottom: 2.5rem;
+  }
+  .tier-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1rem; }
+  .tier-card {
+    background: rgba(255,248,240,0.06);
+    border: 1px solid rgba(255,248,240,0.1);
+    border-radius: 16px;
+    padding: 1.4rem 1.5rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+    transition: background 0.2s;
+  }
+  .tier-card:hover { background: rgba(255,248,240,0.1); }
+  .tier-num {
+    min-width: 44px; height: 44px; border-radius: 12px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+    flex-shrink: 0; gap: 1px;
+  }
+  .tier-num strong { font-size: 1.1rem; font-weight: 900; display: block; line-height: 1; }
+  .tn1 { background: rgba(59,130,246,0.2); color: #93c5fd; }
+  .tn2 { background: rgba(245,158,11,0.2); color: #fcd34d; }
+  .tn3 { background: rgba(239,68,68,0.2); color: #fca5a5; }
+  .tn4 { background: rgba(190,18,60,0.25); color: #fda4af; }
+  .tier-card-body h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .tier-card-body p { font-size: 0.83rem; color: rgba(255,248,240,0.55); line-height: 1.6; }
+
+  /* ── 4Cs FRAMEWORK ────────────────────────── */
+  .fourcs-section { background: var(--cream); padding: 3.5rem 2rem; }
+  .fourcs-inner { max-width: 960px; margin: 0 auto; }
+  .fourcs-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.25rem; }
+  .fc-card {
+    background: #fff; border-radius: 20px; padding: 1.75rem;
+    box-shadow: 0 4px 24px rgba(26,31,61,0.06);
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .fc-card::after {
+    content:''; position:absolute; top:0; left:0;
+    width:100%; height:4px; border-radius: 20px 20px 0 0;
+  }
+  .fc-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(26,31,61,0.12); }
+  .fc-card.c-content::after { background: var(--indigo); }
+  .fc-card.c-contact::after { background: var(--coral); }
+  .fc-card.c-conduct::after { background: var(--gold); }
+  .fc-card.c-edu::after    { background: var(--mint); }
+  .fc-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 0.3rem 0.8rem; border-radius: 100px;
+    font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 0.85rem;
+  }
+  .c-content .fc-chip { background: #eef2ff; color: #4338ca; }
+  .c-contact .fc-chip { background: #fef2f2; color: #b91c1c; }
+  .c-conduct .fc-chip { background: #fffbeb; color: #b45309; }
+  .c-edu     .fc-chip { background: #f0fdf4; color: #15803d; }
+  .fc-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .fc-body  { font-size: 0.85rem; color: var(--gray); line-height: 1.65; margin-bottom: 0.75rem; }
+  .fc-sig   { font-size: 0.75rem; color: #94a3b8; }
+  .fc-sig a { color: #15803d; font-weight: 600; text-decoration: none; }
+
+  /* ── SIGNAL CARDS ─────────────────────────── */
+  .signals-section { background: #fff; padding: 3.5rem 2rem; }
+  .signals-inner { max-width: 960px; margin: 0 auto; }
+
+  .signal-card {
+    background: var(--cream);
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(26,31,61,0.06);
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+    animation: fadeUp 0.6s ease-out both;
+  }
+  .signal-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(26,31,61,0.12); }
+  .signal-card::before {
+    content:''; position:absolute; top:0; left:0; width:100%; height:4px;
+  }
+  .sc-t1::before { background: var(--t1); }
+  .sc-t2::before { background: var(--t2); }
+  .sc-t3::before { background: var(--t3); }
+  .sc-t4::before { background: var(--t4); }
+
+  .signal-header {
+    padding: 1.1rem 1.5rem;
+    display: flex; align-items: center; gap: 0.85rem;
+    border-bottom: 1px solid rgba(26,31,61,0.06);
+    background: #fff;
+  }
+  .tier-pip { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .signal-header h3 { font-size: 0.95rem; font-weight: 700; flex: 1; }
+  .signal-header .sig-meta { font-size: 0.75rem; color: var(--gray); text-align: right; line-height: 1.6; }
+
+  .signal-body { padding: 1.4rem 1.5rem; }
+
+  /* Badge row */
+  .badge-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+  .sig-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 0.25rem 0.75rem; border-radius: 100px;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em;
+  }
+  .sb-content { background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; }
+  .sb-conduct { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+  .sb-contact { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+  .sb-image   { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+  .sb-humor   { background: #fefce8; color: #854d0e; border: 1px solid #fde68a; }
+  .sb-engage  { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+  /* ── LAYER 1: What happened ───────────────── */
+  .what-box {
+    background: #fff; border-radius: 12px;
+    padding: 1rem 1.2rem; margin-bottom: 1rem;
+    border-left: 3px solid var(--indigo);
+  }
+  .layer-label {
+    font-size: 0.67rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    margin-bottom: 0.4rem;
+  }
+  .layer-label.l1 { color: var(--indigo); }
+  .layer-label.l2 { color: #92400e; }
+  .layer-label.l3 { color: #15803d; }
+  .what-box p { font-size: 0.88rem; color: #334155; line-height: 1.7; }
+
+  .keyword-list { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.6rem; }
+  .kw {
+    padding: 0.2rem 0.6rem;
+    background: #fef3c7; color: #92400e;
+    border: 1px solid #fde68a;
+    border-radius: 5px; font-size: 0.7rem; font-weight: 700; font-family: monospace;
+  }
+
+  .cluster-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+  .cluster-pill {
+    padding: 0.3rem 0.85rem; border-radius: 100px;
+    font-size: 0.75rem; font-weight: 600;
+    background: #fff; color: #475569;
+    border: 1.5px solid #e2e8f0;
+    cursor: default; transition: all 0.15s;
+  }
+  .cluster-pill:hover { background: #eef2ff; color: #4338ca; border-color: #c7d2fe; }
+
+  /* ── LAYER 2: Why this matters ───────────── */
+  .why-box {
+    background: #fffbeb;
+    border: 1.5px solid #fde68a;
+    border-radius: 14px;
+    padding: 1.1rem 1.3rem;
+    margin-bottom: 1rem;
+  }
+  .why-item {
+    margin-bottom: 0.65rem; padding: 0.75rem 1rem;
+    background: rgba(255,255,255,0.7); border-radius: 10px;
+    border-left: 3px solid #fbbf24;
+  }
+  .why-item:last-child { margin-bottom: 0; }
+  .why-item h4 { font-size: 0.82rem; font-weight: 700; color: #92400e; margin-bottom: 0.2rem; }
+  .why-item p  { font-size: 0.82rem; color: #78350f; line-height: 1.6; }
+  .pipeline-note {
+    margin-top: 0.75rem; padding: 0.65rem 0.9rem;
+    background: rgba(251,191,36,0.12); border-radius: 8px;
+    font-size: 0.8rem; color: #92400e; line-height: 1.6;
+  }
+
+  /* ── LAYER 3: What to say ────────────────── */
+  .action-box {
+    background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+    border: 1.5px solid #86efac;
+    border-radius: 14px;
+    padding: 1.2rem 1.4rem;
+    margin-top: 1rem;
+  }
+  .action-q {
+    display: flex; align-items: flex-start; gap: 0.65rem; margin-bottom: 0.6rem;
+  }
+  .action-q:last-of-type { margin-bottom: 0; }
+  .action-q-num {
+    min-width: 22px; height: 22px; border-radius: 50%;
+    background: #16a34a; color: #fff;
+    font-size: 0.68rem; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .action-q-text { font-size: 0.88rem; color: #166534; line-height: 1.65; }
+  .action-tip {
+    margin-top: 0.85rem; padding: 0.6rem 0.85rem;
+    background: rgba(22,163,74,0.1); border-radius: 8px;
+    font-size: 0.76rem; color: #15803d; line-height: 1.5;
+  }
+  .action-tip strong { display: block; margin-bottom: 0.2rem; }
+
+  /* ── RESOURCES ────────────────────────────── */
+  .resources-box { margin-top: 1rem; border-top: 1px solid rgba(26,31,61,0.07); padding-top: 1rem; }
+  .res-label {
+    font-size: 0.68rem; font-weight: 700; color: var(--gray);
+    text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem;
+  }
+  .res-link {
+    display: flex; align-items: center; gap: 0.85rem;
+    padding: 0.75rem 1rem; border-radius: 10px;
+    text-decoration: none; margin-bottom: 0.5rem;
+    transition: all 0.15s;
+  }
+  .res-link.seen  { background: #f0f9ff; border: 1.5px solid #bae6fd; }
+  .res-link.seen:hover  { background: #e0f2fe; border-color: #7dd3fc; }
+  .res-link.learn { background: #fff; border: 1.5px solid #e2e8f0; }
+  .res-link.learn:hover { background: #eef2ff; border-color: #c7d2fe; }
+  .res-icon { font-size: 1rem; flex-shrink: 0; }
+  .res-text { flex: 1; font-size: 0.82rem; color: #334155; line-height: 1.45; }
+  .res-text strong { color: #0f172a; display: block; font-size: 0.85rem; }
+  .res-arrow { font-size: 0.85rem; color: #94a3b8; flex-shrink: 0; }
+
+  /* ── STANDALONE CONVERSATION STARTERS ───── */
+  .convo-section { background: var(--cream); padding: 3.5rem 2rem; }
+  .convo-section-inner { max-width: 960px; margin: 0 auto; }
+  .convo-section-inner h2 {
+    font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800;
+    letter-spacing: -0.02em; margin-bottom: 0.4rem;
+  }
+  .convo-section-inner .convo-desc {
+    font-size: 0.95rem; color: #475569; margin-bottom: 1.5rem; line-height: 1.6;
+  }
+  .convo-questions {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .cq-card {
+    background: #fff; border-radius: 16px; padding: 1.2rem 1.4rem;
+    box-shadow: 0 2px 12px rgba(26,31,61,0.05);
+    border-left: 4px solid var(--indigo);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .cq-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,31,61,0.1); }
+  .cq-header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; }
+  .cq-num {
+    min-width: 24px; height: 24px; border-radius: 50%;
+    background: var(--navy); color: #fff;
+    font-size: 0.7rem; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .cq-tag {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 0.18rem 0.6rem; border-radius: 100px;
+    font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em;
+  }
+  .cq-tag.media    { background: #eef2ff; color: #4338ca; }
+  .cq-tag.identity { background: #fdf4ff; color: #7e22ce; }
+  .cq-tag.peer     { background: #f0fdf4; color: #15803d; }
+  .cq-tag.open     { background: #fff7ed; color: #c2410c; }
+  .cq-text { font-size: 0.9rem; color: #334155; line-height: 1.65; font-style: italic; }
+  .convo-timing {
+    background: linear-gradient(135deg, var(--navy), #2d3561);
+    border-radius: 18px;
+    padding: 1.4rem 1.6rem;
+    display: flex; align-items: flex-start; gap: 1.1rem;
+  }
+  .timing-icon { font-size: 1.8rem; flex-shrink: 0; line-height: 1; }
+  .timing-text strong { color: #c7d2fe; font-size: 0.95rem; display: block; margin-bottom: 0.3rem; font-weight: 700; }
+  .timing-text p { font-size: 0.85rem; color: rgba(255,248,240,0.6); line-height: 1.65; }
+
+  /* ── EMPTY ────────────────────────────────── */
+  .empty { text-align:center; padding: 4rem 2rem; }
+  .empty h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; color: #64748b; }
+  .empty p { color: var(--gray); }
+
+  /* ── FOOTER ───────────────────────────────── */
+  .site-footer {
+    background: var(--navy); color: rgba(255,248,240,0.5);
+    text-align: center; padding: 2.5rem 2rem;
+    font-size: 0.82rem; line-height: 2;
+  }
+  .site-footer strong { color: rgba(255,248,240,0.85); }
+  .crisis-row {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem;
+  }
+  .crisis-pill {
+    background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.3);
+    color: #fca5a5; padding: 0.3rem 1rem; border-radius: 100px;
+    font-size: 0.78rem; font-weight: 600;
+  }
+
+  /* ── ANIMATIONS ───────────────────────────── */
+  @keyframes fadeUp   { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-14px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes pulse    { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  @media(max-width:768px){
+    .stats-grid { grid-template-columns:repeat(3,1fr); }
+    .convo-questions { grid-template-columns:1fr; }
+  }
+  @media(max-width:640px){
+    .philosophy-inner { grid-template-columns:1fr; }
+    .stats-grid { grid-template-columns:1fr 1fr; }
+    .tier-grid  { grid-template-columns:1fr; }
+    .fourcs-grid{ grid-template-columns:1fr; }
+    .engagement-alert-inner { flex-direction:column; gap:0.75rem; }
+    .signal-header { flex-wrap:wrap; }
+    .signal-header .sig-meta { width:100%; text-align:left; }
+    .convo-timing { flex-direction:column; gap:0.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ──────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-badge">
+    <span class="dot"></span>
+    ManoCatch Guardian &middot; Safeguarding Report
+  </div>
+  <div class="hero-title">Monitoring<br><span id="childNameSpan">your child</span></div>
+  <div class="hero-sub">so you can act.</div>
+  <div id="statusPill" class="status-pill" style="background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.3);color:#a5b4fc;">
+    <span class="status-pip" style="background:#6366f1;"></span>
+    Loading report…
+  </div>
+  <div class="meta-bar" id="reportMeta">
+    <strong>Loading…</strong>
+  </div>
+</section>
+
+<!-- ── TRUST BAR ──────────────────────────────── -->
+<div class="trust-bar">
+  <div class="trust-item">🔒 Data stays on your device</div>
+  <div class="trust-item">🤖 AI-powered classification</div>
+  <div class="trust-item">💬 Plain English — no jargon</div>
+
+  <!-- ISD logo -->
+  <div class="trust-logo">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ISD">
+      <rect width="28" height="28" rx="5" fill="#1A1F3D"/>
+      <text x="14" y="10" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="7.5" fill="#6366F1" letter-spacing="0.5">ISD</text>
+      <text x="14" y="20" text-anchor="middle" font-family="Arial,sans-serif" font-weight="400" font-size="5" fill="rgba(255,248,240,0.6)" letter-spacing="0.3">GLOBAL</text>
+      <rect x="4" y="12.5" width="20" height="0.8" fill="rgba(99,102,241,0.4)" rx="0.4"/>
+    </svg>
+    ISD Research
+  </div>
+
+  <!-- Educate Against Hate logo -->
+  <div class="trust-logo">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Educate Against Hate">
+      <path d="M14 2.5L3.5 7v8.5c0 5.8 4.55 11.2 10.5 12.5 5.95-1.3 10.5-6.7 10.5-12.5V7L14 2.5z" fill="#10b981"/>
+      <path d="M14 2.5L3.5 7v8.5c0 5.8 4.55 11.2 10.5 12.5 5.95-1.3 10.5-6.7 10.5-12.5V7L14 2.5z" fill="url(#shieldGrad)"/>
+      <path d="M9.5 14.5l3 3 6-6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <defs>
+        <linearGradient id="shieldGrad" x1="14" y1="2.5" x2="14" y2="28.5" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#34d399"/>
+          <stop offset="100%" stop-color="#059669"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    Educate Against Hate
+  </div>
+</div>
+
+<!-- ── ENGAGEMENT ALERT ───────────────────────── -->
+<div id="engagementAlert" class="engagement-alert" style="display:none;">
+  <div class="engagement-alert-inner">
+    <div class="ea-icon">🚨</div>
+    <div class="ea-text">
+      <strong>Active community participation detected</strong>
+      <p>Your child has moved beyond passive browsing — they are actively engaging with flagged communities. Active participation is a stronger radicalization indicator than consumption alone, and is associated with faster belief adoption according to ISD research.</p>
+      <div class="ea-types" id="eaTypeList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PHILOSOPHY ─────────────────────────────── -->
+<section class="philosophy-section">
+  <div class="philosophy-inner">
+    <h2>This report is a <span class="hl">conversation guide</span>,<br>not a ban list.</h2>
+    <p>ManoCatch Guardian flags content to help you understand what your child is encountering online — not to police their browsing. Education and open dialogue are the most effective tools for countering radicalisation.</p>
+    <p>The goal is to give you the language and context to have informed, open conversations — grounded in ISD and Educate Against Hate research.</p>
+    <a href="https://www.educateagainsthate.com/wp-content/uploads/2025/11/Manosphere-V1.2-1.pdf" target="_blank" rel="noopener" class="phil-link">📋 Safeguarding guide →</a>
+  </div>
+</section>
+
+<!-- ── STATS ──────────────────────────────────── -->
+<section class="stats-section">
+  <div class="section-wrap" style="padding-top:2.5rem;padding-bottom:2.5rem;">
+    <div class="section-label">This week at a glance</div>
+    <div class="stats-grid">
+      <div class="stat-card t1"><div class="n" id="cnt1">0</div><div class="l">Soft</div><div class="sub">Tier 1</div></div>
+      <div class="stat-card t2"><div class="n" id="cnt2">0</div><div class="l">Moderate</div><div class="sub">Tier 2</div></div>
+      <div class="stat-card t3"><div class="n" id="cnt3">0</div><div class="l">High</div><div class="sub">Tier 3</div></div>
+      <div class="stat-card t4"><div class="n" id="cnt4">0</div><div class="l">Critical</div><div class="sub">Tier 4</div></div>
+      <div class="stat-card tng"><div class="n" id="cntEngage">0</div><div class="l">Engaged</div><div class="sub">Active participation</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TREND CHART ────────────────────────────── -->
+<section class="trend-section">
+  <div class="trend-inner">
+    <div class="section-label">6-week trend</div>
+    <h2>Is it getting better or worse?</h2>
+    <p class="trend-sub">A falling trend tells you your engagement is working. A rising one tells you to act sooner.</p>
+    <div class="chart-wrap">
+      <div class="chart-legend">
+        <div class="legend-item"><span class="legend-dot" style="background:#6366f1;"></span>Total signals</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#FF6B5A;"></span>High-risk (Tier 3–4)</div>
+      </div>
+      <svg id="trendChart" width="100%" viewBox="0 0 640 180" preserveAspectRatio="xMidYMid meet" style="display:block;font-family:'Outfit',sans-serif;"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW WE CLASSIFY ────────────────────────── -->
+<section class="classify-section">
+  <div class="classify-inner">
+    <div class="section-label">What the tiers mean</div>
+    <h2>Four levels.<br>From awareness to emergency.</h2>
+    <p class="sub">Not everything flagged is a crisis. Most signals are an opportunity to connect — not to confront.</p>
+    <div class="tier-grid">
+      <div class="tier-card">
+        <div class="tier-num tn1"><span>Tier</span><strong>1</strong><span>Soft</span></div>
+        <div class="tier-card-body">
+          <h4>Entry-level — awareness only</h4>
+          <p>Alpha male lifestyle, sigma content, men's rights framing. Common on YouTube and TikTok. Not dangerous alone, but can be a gateway. Worth a casual chat.</p>
+        </div>
+      </div>
+      <div class="tier-card">
+        <div class="tier-num tn2"><span>Tier</span><strong>2</strong><span>Moderate</span></div>
+        <div class="tier-card-body">
+          <h4>Red Pill ecosystem — pay attention</h4>
+          <p>Red Pill ideology, MGTOW, pick-up artist content. Promotes a misogynistic worldview as "truth." A direct, caring conversation is warranted.</p>
+        </div>
+      </div>
+      <div class="tier-card">
+        <div class="tier-num tn3"><span>Tier</span><strong>3</strong><span>High</span></div>
+        <div class="tier-card-body">
+          <h4>Incel-adjacent / extreme — act now</h4>
+          <p>Blackpill ideology, dehumanising language toward women. Suicide references may appear. A serious, caring conversation is needed — professional support may help.</p>
+        </div>
+      </div>
+      <div class="tier-card">
+        <div class="tier-num tn4"><span>Tier</span><strong>4</strong><span>Critical</span></div>
+        <div class="tier-card-body">
+          <h4>Violence-adjacent — immediate attention</h4>
+          <p>Incel core, glorification of attackers (Elliot Rodger), explicit violence advocacy. This is a safeguarding emergency. Seek professional support immediately.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:16px;padding:1.25rem 1.5rem;display:flex;gap:1rem;align-items:flex-start;">
+      <span style="font-size:1.4rem;flex-shrink:0;">🤝</span>
+      <div>
+        <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#fca5a5;margin-bottom:0.35rem;">Engagement escalation rule</div>
+        <p style="font-size:0.85rem;color:rgba(255,248,240,0.65);line-height:1.65;">When your child <strong style="color:rgba(255,248,240,0.9);">actively participates</strong> — commenting, upvoting, or creating an account on a flagged community — ManoCatch automatically escalates the alert tier. Posting a comment triggers Tier&nbsp;3. Creating an account triggers an immediate Tier&nbsp;4 alert. Browsing alone stays at the content tier.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 4Cs FRAMEWORK ──────────────────────────── -->
+<section class="fourcs-section">
+  <div class="fourcs-inner">
+    <div class="section-label">Online safety framework — how we categorise risk</div>
+    <div class="fourcs-grid">
+      <div class="fc-card c-content">
+        <div class="fc-chip">📖 Content risk</div>
+        <div class="fc-title">Consuming harmful material</div>
+        <div class="fc-body">Child exposed to ideologically harmful content. Passive consumption via algorithms is how most radicalisation begins — through recommended content.</div>
+        <div class="fc-sig">👁 Detected when: browsing pages</div>
+      </div>
+      <div class="fc-card c-contact">
+        <div class="fc-chip">👥 Contact risk</div>
+        <div class="fc-title">Targeted by harmful actors</div>
+        <div class="fc-body">Child recruited or manipulated by communities promoting radical ideology through mentorship framing. ISD documents this pipeline extensively.</div>
+        <div class="fc-sig">👥 Detected when: forum/community engagement</div>
+      </div>
+      <div class="fc-card c-conduct">
+        <div class="fc-chip">✍️ Conduct risk</div>
+        <div class="fc-title">Producing harmful content</div>
+        <div class="fc-body">Child writes or reproduces manosphere language. Producing this content reinforces beliefs — a key escalation marker according to ISD research.</div>
+        <div class="fc-sig">✍️ Detected when: submitting forms or text</div>
+      </div>
+      <div class="fc-card c-edu">
+        <div class="fc-chip">🛡 Education approach</div>
+        <div class="fc-title">Safeguarding, not surveillance</div>
+        <div class="fc-body">Restriction alone backfires. Young people need critical thinking skills to recognise and reject harmful ideologies themselves.</div>
+        <div class="fc-sig"><a href="https://www.educateagainsthate.com/" target="_blank" rel="noopener">Educate Against Hate →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SIGNAL LOG ─────────────────────────────── -->
+<section class="signals-section">
+  <div class="signals-inner">
+    <div class="section-label">Detected signals this week</div>
+    <div id="signalList">
+      <div class="empty">
+        <h3>No signals this week</h3>
+        <p>Nothing flagged. Check back next week.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONVERSATION STARTERS ─────────────────── -->
+<section class="convo-section">
+  <div class="convo-section-inner">
+    <div class="section-label">Conversation guide</div>
+    <h2>Six questions to open the door.</h2>
+    <p class="convo-desc">Non-confrontational. No wrong answers. Start with curiosity, not concern — you're trying to understand their world, not interrogate it.</p>
+    <div class="convo-questions" id="convoQuestions">
+      <!-- populated by report.js -->
+    </div>
+    <div class="convo-timing">
+      <div class="timing-icon">🚗</div>
+      <div class="timing-text">
+        <strong>Side-by-side, not face-to-face.</strong>
+        <p>The best conversations happen in the car, on a walk, or playing a game. Less eye contact means less defensiveness — and more honesty. Avoid sitting across a table for these conversations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────── -->
+<footer class="site-footer">
+  <div>ManoCatch Guardian &middot; Educational safeguarding tool &middot; Not a substitute for professional support</div>
+  <div class="crisis-row">
+    <span class="crisis-pill">Samaritans 116 123</span>
+    <span class="crisis-pill">PAPYRUS 0800 068 4141</span>
+    <span class="crisis-pill">Young Minds 85258</span>
+    <span class="crisis-pill">UK Prevent 0800 011 3764</span>
+  </div>
+</footer>
+
+<script src="report.js"></script>
+</body>
+</html>

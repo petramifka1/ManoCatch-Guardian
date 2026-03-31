@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ManoCatch Guardian</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { width:320px; font-family:'Segoe UI',Arial,sans-serif; background:#0f1117; color:#e0e0e0; font-size:13px; }
+
+.header { background:#1a1f35; border-bottom:1px solid #2a2f4a; padding:12px 14px; display:flex; align-items:center; gap:10px; }
+.logo { width:26px; height:26px; border-radius:6px; background:linear-gradient(135deg,#6366f1,#8b5cf6); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:900; color:#fff; flex-shrink:0; }
+.header h1 { font-size:13px; font-weight:700; color:#fff; }
+.header p  { font-size:10px; color:#6b7280; }
+
+.tabs { display:flex; background:#1a1f35; border-bottom:1px solid #2a2f4a; }
+.tab { flex:1; padding:9px 0; text-align:center; font-size:11px; font-weight:600; color:#6b7280; cursor:pointer; border-bottom:2px solid transparent; text-transform:uppercase; letter-spacing:0.5px; }
+.tab.on { color:#8b5cf6; border-bottom-color:#8b5cf6; background:#0f1117; }
+
+.panel { display:none; padding:14px; }
+.panel.on { display:block; }
+
+.lbl { font-size:10px; font-weight:700; color:#6b7280; text-transform:uppercase; letter-spacing:0.6px; display:block; margin-bottom:5px; }
+input { width:100%; padding:8px 10px; background:#1a1f35; border:1px solid #2a2f4a; border-radius:6px; color:#e0e0e0; font-size:12px; outline:none; margin-bottom:10px; }
+input:focus { border-color:#6366f1; }
+.hint { font-size:10px; color:#4b5563; margin-top:-8px; margin-bottom:10px; }
+
+.btn { width:100%; padding:9px; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; border:none; background:#6366f1; color:#fff; margin-top:4px; }
+.btn:hover { background:#5254cc; }
+.btn.danger { background:#1a1f35; color:#ef4444; border:1px solid #2a2f4a; margin-top:8px; }
+
+.ok { font-size:11px; color:#10b981; text-align:center; margin-top:8px; display:none; }
+
+.card { background:#1a1f35; border:1px solid #2a2f4a; border-radius:8px; padding:12px 14px; margin-bottom:10px; }
+.card h4 { font-size:11px; font-weight:700; color:#6b7280; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px; }
+.card p  { font-size:12px; color:#9ca3af; line-height:1.6; }
+
+.tiers { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:8px; margin-bottom:12px; }
+.tc { background:#1a1f35; border:1px solid #2a2f4a; border-radius:8px; padding:10px 6px; text-align:center; }
+.tc .n { font-size:22px; font-weight:800; line-height:1; margin-bottom:3px; }
+.tc .l { font-size:9px; font-weight:600; text-transform:uppercase; }
+.t1 .n,.t1 .l { color:#3b82f6; }
+.t2 .n,.t2 .l { color:#f59e0b; }
+.t3 .n,.t3 .l { color:#ef4444; }
+.t4 .n,.t4 .l { color:#fca5a5; }
+
+.dot { width:8px; height:8px; border-radius:50%; background:#10b981; box-shadow:0 0 6px #10b981; margin-left:auto; flex-shrink:0; }
+.dot.off { background:#4b5563; box-shadow:none; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">M</div>
+  <div>
+    <h1>ManoCatch Guardian</h1>
+    <p id="hdr">Loading…</p>
+  </div>
+  <div class="dot off" id="dot"></div>
+</div>
+
+<div class="tabs">
+  <div class="tab on">Overview</div>
+  <div class="tab">Alerts</div>
+  <div class="tab">Settings</div>
+</div>
+
+<div class="panel on" id="overview">
+  <div class="tiers">
+    <div class="tc t1"><div class="n" id="c1">0</div><div class="l">Soft</div></div>
+    <div class="tc t2"><div class="n" id="c2">0</div><div class="l">Mod</div></div>
+    <div class="tc t3"><div class="n" id="c3">0</div><div class="l">High</div></div>
+    <div class="tc t4"><div class="n" id="c4">0</div><div class="l">Crit</div></div>
+  </div>
+  <div class="card">
+    <h4>Trigger rules</h4>
+    <p>Tier 4 → immediate<br>Tier 3 → 2 signals / 7 days<br>Tier 2 → 3 signals / 14 days<br>Tier 1 → weekly digest<br>Tier 0 → never logged</p>
+  </div>
+  <div class="card">
+    <h4>Status</h4>
+    <p id="statusMsg">Checking configuration…</p>
+  </div>
+  <button class="btn" id="reportBtn" style="background:#1a1f35;color:#8b5cf6;border:1px solid #2a2f4a;margin-top:4px;">📋 Open Parent Report</button>
+</div>
+
+<div class="panel" id="alerts">
+  <div id="alertList"><p style="color:#4b5563;text-align:center;padding:20px 0;">No alerts yet</p></div>
+</div>
+
+<div class="panel" id="settings">
+  <label class="lbl">Claude API Key</label>
+  <input type="password" id="apiKey" placeholder="sk-ant-…" />
+  <p class="hint">Stored locally on your device only.</p>
+
+  <label class="lbl">n8n Webhook URL</label>
+  <input type="text" id="webhook" placeholder="https://…/webhook/manocatch-alert" />
+  <p class="hint">Alert payloads posted here as JSON.</p>
+
+  <button class="btn" id="saveBtn">Save settings</button>
+  <div class="ok" id="ok">✓ Saved</div>
+  <button class="btn danger" id="clearBtn">Clear signal log</button>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>
