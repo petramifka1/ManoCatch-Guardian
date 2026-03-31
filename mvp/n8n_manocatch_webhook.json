@@ -1,0 +1,225 @@
+{
+  "name": "ManoCatch Guardian — Alert Handler",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "manocatch-alert",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Receive Alert",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [100, 300],
+      "webhookId": "manocatch-alert"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "a1", "name": "alert_type",       "value": "={{ $json.body.alert_type ?? $json.alert_type }}", "type": "string" },
+            { "id": "a2", "name": "tier",             "value": "={{ $json.body.tier ?? $json.tier }}", "type": "number" },
+            { "id": "a3", "name": "tier_label",       "value": "={{ $json.body.tier_label ?? $json.tier_label }}", "type": "string" },
+            { "id": "a4", "name": "signal_count",     "value": "={{ $json.body.signal_count ?? $json.signal_count }}", "type": "number" },
+            { "id": "a5", "name": "domain",           "value": "={{ $json.body.triggering_signal?.domain ?? $json.triggering_signal?.domain ?? 'unknown' }}", "type": "string" },
+            { "id": "a6", "name": "clusters",         "value": "={{ ($json.body.triggering_signal?.clusters ?? $json.triggering_signal?.clusters ?? []).join(', ') }}", "type": "string" },
+            { "id": "a7", "name": "reason",           "value": "={{ $json.body.triggering_signal?.reason ?? $json.triggering_signal?.reason ?? '' }}", "type": "string" },
+            { "id": "a8", "name": "alert_timestamp",  "value": "={{ $json.body.alert_timestamp ?? $json.alert_timestamp ?? $now.toISO() }}", "type": "string" },
+            { "id": "a9", "name": "triggering_signal","value": "={{ $json.body.triggering_signal ?? $json.triggering_signal ?? {} }}", "type": "object" },
+            { "id": "a10","name": "cluster_education","value": "={{ $json.body.cluster_education ?? $json.cluster_education ?? {} }}", "type": "object" },
+            { "id": "a11","name": "cluster_summary",  "value": "={{ $json.body.cluster_summary ?? $json.cluster_summary ?? {} }}", "type": "object" },
+            { "id": "a12","name": "digest_timestamp", "value": "={{ $json.body.digest_timestamp ?? $json.digest_timestamp ?? '' }}", "type": "string" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "parse-alert",
+      "name": "Parse Alert",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [320, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "var p = $input.first().json;\nvar tierColor = {1:'#3b82f6',2:'#f59e0b',3:'#ef4444',4:'#dc2626'};\nvar c = tierColor[p.tier] || '#6366f1';\nvar isDigest = p.alert_type === 'WEEKLY_DIGEST_TIER_1';\nvar ts = p.alert_timestamp || p.digest_timestamp || new Date().toISOString();\nvar dt = new Date(ts).toLocaleDateString('en-GB',{weekday:'long',year:'numeric',month:'long',day:'numeric'});\nvar pw = {\n  2:'Red Pill and MGTOW content is a known entry point to more extreme ideologies. Research shows a pipeline from PUA to Red Pill to MGTOW to Incel. Most people do not radicalise, but awareness matters.',\n  3:'Incel-adjacent and blackpill content is a significant escalation linked to social isolation and self-harm ideation. Consider involving a counsellor who understands online radicalisation.',\n  4:'This content is directly linked to violent extremism. Please seek professional safeguarding support immediately. UK Prevent: 0800 011 3764.'\n};\nfunction cRows(edu) {\n  if (!edu || typeof edu !== 'object') return '';\n  return Object.entries(edu).map(function(e) {\n    var lbl = (e[1] && e[1].label) ? e[1].label : e[0];\n    var txt = (e[1] && e[1].edu) ? e[1].edu : '';\n    return `<tr><td style='padding:10px 0;border-bottom:1px solid #f1f5f9'><b style='color:#4338ca;font-size:13px'>${lbl}</b><br><span style='color:#475569;font-size:12px'>${txt}</span></td></tr>`;\n  }).join('');\n}\nvar convos = [\n  'Have you seen content like this online? I would love to hear your thoughts.',\n  'How are things going for you lately?',\n  'I am not here to judge - I just want to understand your world better.'\n];\nvar footer = `<div style='background:#1e293b;padding:16px 28px;text-align:center;border-radius:0 0 8px 8px'><p style='color:#94a3b8;font-size:11px;margin:0'>ManoCatch Guardian - Educational safeguarding tool</p><p style='color:#64748b;font-size:11px;margin:4px 0 0'>Crisis support: Samaritans 116 123 - PAPYRUS 0800 068 4141 - Young Minds 85258</p></div>`;\nvar resources = `<div style='background:#fff;padding:0 28px 20px'><p style='font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;margin-bottom:10px'>Resources</p><a href='https://www.isdglobal.org/explainers/the-manosphere-explainer/' style='display:block;padding:10px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;text-decoration:none;color:#334155;font-size:13px;margin-bottom:8px'>ISD: The Manosphere Explainer</a><a href='https://www.educateagainsthate.com/wp-content/uploads/2025/11/Manosphere-V1.2-1.pdf' style='display:block;padding:10px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;text-decoration:none;color:#334155;font-size:13px'>Educate Against Hate: Manosphere Safeguarding Guide</a></div>`;\nvar banner = `<div style='background:#f0f4ff;border-left:4px solid #6366f1;padding:14px 20px'><p style='color:#4338ca;font-size:13px;margin:0'><b>This report is a conversation guide, not a ban list.</b> The goal is informed, open dialogue - not confrontation.</p></div>`;\nvar convoHtml = convos.map(function(q){return `<li style='font-size:13px;color:#166534;margin-bottom:6px'>&ldquo;${q}&rdquo;</li>`;}).join('');\nvar convoBox = `<div style='background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;margin:0 28px 20px;padding:16px 20px'><p style='font-size:11px;font-weight:700;color:#15803d;text-transform:uppercase;margin-bottom:10px'>Conversation starters</p><ul style='padding-left:16px;margin:0'>${convoHtml}</ul></div>`;\nvar html;\nif (isDigest) {\n  var cr = cRows(p.cluster_education);\n  var eduBlock = cr ? `<div style='background:#fff;padding:0 28px 20px'><p style='font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;margin-bottom:10px'>What was detected</p><table style='width:100%;border-collapse:collapse'>${cr}</table></div>` : '';\n  html = `<div style='font-family:Arial,sans-serif;max-width:600px;margin:0 auto;background:#f8f9fc'><div style='background:linear-gradient(135deg,#6366f1,#8b5cf6);padding:24px 28px;border-radius:8px 8px 0 0'><h1 style='color:#fff;margin:0;font-size:20px'>ManoCatch Guardian</h1><p style='color:#c7d2fe;margin:4px 0 0;font-size:13px'>Weekly Parent Report - ${dt}</p></div>${banner}<div style='background:#fff;padding:20px 28px'><p style='font-size:14px;color:#1e293b'><b>${p.signal_count}</b> Tier 1 soft signal${p.signal_count !== 1 ? 's' : ''} this week.</p><p style='font-size:13px;color:#64748b;margin-top:6px'>Entry-level content. Worth a casual conversation.</p></div>${eduBlock}${convoBox}${resources}${footer}</div>`;\n} else {\n  var sig = p.triggering_signal || {};\n  var kw = (sig.keywords || []).map(function(k){return `<span style='display:inline-block;padding:2px 8px;background:#fef3c7;color:#92400e;border-radius:4px;font-size:11px;font-family:monospace;margin:2px'>${k}</span>`;}).join('');\n  var cl = ((sig.cluster_labels || sig.clusters) || []).map(function(l){return `<span style='display:inline-block;padding:3px 10px;background:#f1f5f9;color:#475569;border-radius:20px;font-size:11px;margin:2px'>${l}</span>`;}).join('');\n  var cr2 = cRows(p.cluster_education);\n  var eduBlock2 = cr2 ? `<div style='background:#fff;padding:0 28px 20px'><p style='font-size:11px;font-weight:700;color:#6366f1;text-transform:uppercase;margin-bottom:10px'>What these terms mean</p><table style='width:100%;border-collapse:collapse'>${cr2}</table></div>` : '';\n  var pip = pw[p.tier] ? `<div style='background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;margin:0 28px 20px;padding:14px 16px'><p style='font-size:11px;font-weight:700;color:#c2410c;text-transform:uppercase;margin-bottom:6px'>Context for parents</p><p style='font-size:12px;color:#7c2d12;margin:0'>${pw[p.tier]}</p></div>` : '';\n  var hdr = p.tier === 4 ? 'CRITICAL' : 'ALERT';\n  html = `<div style='font-family:Arial,sans-serif;max-width:600px;margin:0 auto;background:#f8f9fc'><div style='background:${c};padding:24px 28px;border-radius:8px 8px 0 0'><h1 style='color:#fff;margin:0;font-size:18px'>${hdr} - ManoCatch Tier ${p.tier} ${p.tier_label || ''}</h1><p style='color:rgba(255,255,255,0.8);margin:4px 0 0;font-size:13px'>${dt} - ${sig.domain || 'unknown'}</p></div>${banner}<div style='background:#fff;padding:20px 28px'><p style='font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;margin-bottom:8px'>What was detected</p><div style='background:#f8f9fc;border-radius:8px;padding:14px;margin-bottom:12px'><p style='font-size:13px;color:#334155;margin:0 0 8px'>${sig.reason || 'Manosphere content detected.'}</p>${kw ? `<div>${kw}</div>` : ''}</div>${cl ? `<div style='margin-bottom:12px'>${cl}</div>` : ''}</div>${eduBlock2}${pip}${convoBox}${resources}${footer}</div>`;\n}\nreturn [{json: Object.assign({}, p, {emailHtml: html})}];"
+      },
+      "id": "build-html",
+      "name": "Build Report HTML",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [540, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": false, "typeValidation": "strict" },
+          "conditions": [
+            {
+              "id": "is-digest",
+              "leftValue": "={{ $json.alert_type }}",
+              "rightValue": "WEEKLY_DIGEST_TIER_1",
+              "operator": { "type": "string", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "is-digest-check",
+      "name": "Weekly Digest?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [760, 300]
+    },
+    {
+      "parameters": {
+        "sendTo": "mifkapetra@gmail.com",
+        "subject": "=📋 ManoCatch Weekly Report — {{ $json.signal_count }} Tier 1 signal{{ $json.signal_count !== 1 ? 's' : '' }} this week",
+        "message": "={{ $json.emailHtml }}",
+        "options": { "appendAttribution": false }
+      },
+      "id": "send-digest-email",
+      "name": "Send Digest Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [980, 160],
+      "credentials": {
+        "gmailOAuth2": { "id": "NI1iMnvxoFZ5qw72", "name": "Gmail account" }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": false, "typeValidation": "strict" },
+          "conditions": [
+            {
+              "id": "is-critical",
+              "leftValue": "={{ $json.tier }}",
+              "rightValue": 4,
+              "operator": { "type": "number", "operation": "equals" }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "is-critical-check",
+      "name": "Critical (Tier 4)?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [980, 380]
+    },
+    {
+      "parameters": {
+        "sendTo": "mifkapetra@gmail.com",
+        "subject": "=🚨 CRITICAL ManoCatch Alert — Tier 4 on {{ $json.domain }}",
+        "message": "={{ $json.emailHtml }}",
+        "options": { "appendAttribution": false }
+      },
+      "id": "send-critical-email",
+      "name": "Send Critical Alert Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [1200, 260],
+      "credentials": {
+        "gmailOAuth2": { "id": "NI1iMnvxoFZ5qw72", "name": "Gmail account" }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "mifkapetra@gmail.com",
+        "subject": "=⚠️ ManoCatch Alert — Tier {{ $json.tier }} {{ $json.tier_label }} on {{ $json.domain }}",
+        "message": "={{ $json.emailHtml }}",
+        "options": { "appendAttribution": false }
+      },
+      "id": "send-threshold-email",
+      "name": "Send Threshold Alert Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [1200, 480],
+      "credentials": {
+        "gmailOAuth2": { "id": "NI1iMnvxoFZ5qw72", "name": "Gmail account" }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": { "__rl": true, "value": "1pPEcjnLPozU0MrjnbaaqIvUfW9vxUtIWy9cFlHUy0eA", "mode": "id" },
+        "sheetName": { "__rl": true, "value": "Signal Log", "mode": "name" },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Timestamp":    "={{ $json.alert_timestamp }}",
+            "Alert Type":   "={{ $json.alert_type }}",
+            "Tier":         "={{ $json.tier }}",
+            "Tier Label":   "={{ $json.tier_label }}",
+            "Signal Count": "={{ $json.signal_count }}",
+            "Domain":       "={{ $json.domain }}",
+            "Clusters":     "={{ $json.clusters }}",
+            "Reason":       "={{ $json.reason }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "log-to-sheets",
+      "name": "Log to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1420, 380],
+      "credentials": {
+        "googleSheetsOAuth2Api": { "id": "r8tRossItmTv7kYu", "name": "Google Sheets account" }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\"received\": true, \"alert_type\": \"{{ $('Parse Alert').item.json.alert_type }}\", \"processed_at\": \"{{ $now.toISO() }}\"}",
+        "options": { "responseCode": 200 }
+      },
+      "id": "respond-ok",
+      "name": "Respond OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [320, 520]
+    }
+  ],
+  "connections": {
+    "Receive Alert": {
+      "main": [[{ "node": "Parse Alert", "type": "main", "index": 0 }]]
+    },
+    "Parse Alert": {
+      "main": [[
+        { "node": "Build Report HTML", "type": "main", "index": 0 },
+        { "node": "Respond OK",        "type": "main", "index": 0 }
+      ]]
+    },
+    "Build Report HTML": {
+      "main": [[{ "node": "Weekly Digest?", "type": "main", "index": 0 }]]
+    },
+    "Weekly Digest?": {
+      "main": [
+        [{ "node": "Send Digest Email",   "type": "main", "index": 0 }],
+        [{ "node": "Critical (Tier 4)?",  "type": "main", "index": 0 }]
+      ]
+    },
+    "Critical (Tier 4)?": {
+      "main": [
+        [
+          { "node": "Send Critical Alert Email",   "type": "main", "index": 0 },
+          { "node": "Log to Google Sheets",         "type": "main", "index": 0 }
+        ],
+        [
+          { "node": "Send Threshold Alert Email",  "type": "main", "index": 0 },
+          { "node": "Log to Google Sheets",         "type": "main", "index": 0 }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "meta": { "instanceId": "local" }
+}
