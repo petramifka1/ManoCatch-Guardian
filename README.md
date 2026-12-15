@@ -1,5 +1,5 @@
 # ManoCatch Guardian
-### Helping parents protect their sons from online radicalisation — before it's too late.
+### Helps parents see the manosphere early, and gives them the words to talk about it.
 
 ---
 
@@ -11,96 +11,127 @@ https://github.com/user-attachments/assets/73742f8c-0d65-4bd0-b905-7936b81b5bc0
 
 ## The Problem
 
-Every day, boys aged 12–18 are being quietly pulled into the manosphere — a network of online communities that starts with "alpha male" content and can escalate into incel ideology and, in extreme cases, real-world violence.
+Most boys don't go looking for the manosphere. It finds them.
 
-Parents don't see it happening. The language is coded, the communities are hidden inside normal-looking forums, and by the time warning signs appear, the radicalisation is already advanced.
+It starts with gym videos, dating advice, money tips, gaming clips and "how to be a real man" content. Most of it is harmless on its own. But the feed keeps going. Alpha and sigma talk turns into red pill, red pill turns into "women are the problem", and for a small number of boys it ends in incel spaces and violence.
 
-Existing tools block websites. Blocking doesn't work — research shows it accelerates radicalisation by making the content feel forbidden.
+No single video breaks a platform's rules. The harm is in the order the videos come in. I spent years in Trust and Safety at Meta and TikTok, and this is exactly the kind of harm platforms are worst at catching. Moderation is good at nudity, gore and weapons. It is bad at a slow drip.
 
-**There is no tool that helps parents understand what's happening and start the right conversation. Until now.**
+What we know now:
+
+- It's a spectrum, not one group. Movember's 2026 study of what young men actually see on TikTok describes an "inverted iceberg": lifestyle content on top, dominance and contempt for women underneath, often using the same topics.
+- It's a business. The Grift Economy report (Reset Tech and Equimundo, 2026) describes a multibillion dollar industry of courses, sponsorships and streams. Looksmaxxing is the newest product line, moving from skincare tips to hormones, peptides and surgery.
+- It hurts the boys too. In the same Movember study, 27% of young men who regularly follow masculinity influencers say the content can leave them feeling worthless.
+- The language is coded. Memes, irony and algospeak ("just joking") are how it gets past both filters and parents.
+
+Parents don't see any of this. They see a boy on his phone.
+
+Blocking doesn't fix it. A ban list makes the content feel forbidden, pushes it onto another app, and teaches a boy nothing about what he's looking at. What helps is a parent who knows what's going on and has the words to start the conversation.
 
 ---
 
 ## What ManoCatch Does
 
-ManoCatch Guardian is a Chrome browser extension that runs quietly in the background on a child's browser.
+ManoCatch Guardian is a Chrome browser extension that runs in the background on a child's browser.
 
-When it detects warning signs, it sends the parent a plain-English email explaining:
+When it spots warning signs, it sends the parent a plain-language email:
 - What was found and why it matters
-- The radicalisation pathway it belongs to
-- Exactly what to say to start a conversation with their child
+- Where it sits on the pathway, from entry-level to dangerous
+- What to say to start a conversation with your son, without shaming him
 
-It doesn't block. It doesn't punish. It **informs and equips**.
+It doesn't block. It doesn't punish. It's a conversation guide, not a ban list.
+
+---
+
+## Built From Real Workshops
+
+The conversation guides use the same approach I teach parents in my workshops in Croatia:
+
+- **Look at the feed, not the kid.** The algorithm chose most of what he sees. Start there.
+- **Don't panic, don't mock.** If a boy feels laughed at, he goes back to the people online who take him seriously.
+- **Ask, then listen.** "What do you think of this guy?" works better than "Who is this idiot?"
+- **Explain the business.** Most of these influencers are selling something. Boys respond well to finding out they're the product.
+- **Watch it together.** Ten minutes of his feed with him, without judging, tells you more than any app.
+
+Parents don't need more fear. They need to know what they're looking at and what to say next. That's what the alerts are built to give them.
 
 ---
 
 ## How It Works
 
-**1. Detects** — The extension monitors the text and images a child encounters while browsing. It also detects active engagement: typing comments, creating accounts, posting on flagged communities.
+**1. Detects.** The extension reads the text and images a child sees while browsing. It also notices active engagement: typing comments, creating accounts, posting in flagged communities.
 
-**2. Classifies** — AI (Claude by Anthropic) analyses the content in real time, scoring it across a 4-tier severity system built on research from the Institute for Strategic Dialogue (ISD). It even detects ironic or meme-based exposure — the "just joking" pathway that rule-based tools miss entirely.
+**2. Classifies.** AI (Claude Haiku by Anthropic) scores the content on a 4-tier scale built on research from the Institute for Strategic Dialogue (ISD) and Educate Against Hate:
+   1. Alpha and sigma "self-improvement"
+   2. Red pill
+   3. Incel-adjacent
+   4. Violence-adjacent
 
-**3. Alerts** — When a threshold is crossed, the parent receives a styled email with a full breakdown: what was found, what it means, and conversation starters written for a non-expert parent.
+   It also catches ironic and meme-based content, the "just joking" route that keyword filters miss.
 
-**4. Reports** — A private dashboard shows a 6-week trend, signal history, and a standalone conversation guide — all stored on the child's device. No third-party server ever sees the browsing data.
+**3. Alerts.** When a threshold is crossed, the parent gets an email with what was found, what it means, and conversation starters written for a parent, not an expert.
+
+**4. Reports.** A private dashboard shows a 6-week trend, signal history and a standalone conversation guide. It's stored on the child's device. Only the content being checked is sent for classification. Browsing history is never stored on a server.
 
 ---
 
 ## Who It's For
 
-**Parents** of boys aged 12–18 who want early warning — not a digital lockdown.
+**Parents** of boys aged 12 to 18 who want an early warning, not a digital lockdown.
 
-**Schools and safeguarding teams** who need a household-level tool to complement their online safety programmes.
+**Schools and safeguarding teams** who want something at home that backs up their online safety work.
 
-**Charities and NGOs** working in counter-extremism and online safety who want a deployable, evidence-based tool for the families they support.
+**NGOs and charities** in online safety and counter-extremism who want a practical tool for the families they work with.
 
 ---
 
 ## Why Now
 
-- The UK's Online Safety Act 2023 places legal duties on platforms — but offers nothing at the household level.
-- ISD research documents a clear, accelerating pipeline from entry-level content to extreme ideology.
-- AI has only recently made real-time, nuanced content classification affordable enough to run inside a browser extension.
-
-ManoCatch is the first tool purpose-built for this gap.
+- The EU Digital Services Act and the UK Online Safety Act put duties on platforms. Neither gives parents anything at home.
+- Age bans for under-16s are coming in country after country. A ban doesn't prepare a boy for the day he turns 16, and it doesn't change what the feed shows him.
+- AI has only recently become cheap and accurate enough to read context, irony and memes inside a browser extension.
 
 ---
 
 ## Early Results
 
-- Zero classification events fired on banking, medical, or private messaging domains (critical for trust)
-- Humor and irony detection working — meme-based exposure flagged without over-alerting
-- Full alert-to-email pipeline live end-to-end in under 30 seconds
+- Zero classifications fired on banking, medical or private messaging sites (this matters for trust)
+- Irony and meme detection working: meme-based content flagged without flooding the parent with alerts
+- Full pipeline from detection to parent email working end to end in under 30 seconds
 
 ---
 
-## The Vision
+## What's Next
 
-ManoCatch Guardian v1 is a working Chrome extension POC. The roadmap includes:
+ManoCatch Guardian v1 is a working Chrome extension proof of concept. Next:
 
+- Croatian language version, using what I've learned in my Croatian workshops
+- Other harms beyond the manosphere, like trad wife content, which works the same way: no single post breaks a rule, the feed does the rest
 - Mobile coverage (iOS and Android)
-- Multi-child household profiles
-- School safeguarding dashboard
-- Partnership integrations with ISD, Educate Against Hate, and PAPYRUS
-- Charity grant and accelerator pathway (UK Online Safety ecosystem)
+- Households with more than one child
+- A version for school safeguarding teams
 
 ---
 
 ## Built With
 
-- Chrome Extension (MV3) — runs locally, no data leaves the device except for classification
-- Claude Haiku (Anthropic) — AI classification, text and vision
-- n8n — alert automation and email delivery
-- All browsing data stored on-device only
+- Chrome Extension (Manifest V3)
+- Claude Haiku (Anthropic) for text and image classification
+- n8n for alerts and email delivery
+- Data stored on the device. Only the content being checked leaves it, for classification.
+
+---
+
+## Who Built This
+
+I'm Petra Mifka. I led Trust and Safety operations at Meta and TikTok. Now I work directly with parents and teachers, in Croatia and online in English, on what platforms actually do and how to talk to kids about it. I write about it at [Mom Has Seen Things](https://petramifka.substack.com).
 
 ---
 
 ## Get In Touch
 
-ManoCatch is an early-stage project open to partnerships, pilots, and investment conversations.
-
-Interested? Reach out via GitHub Issues or open a discussion.
+Open to pilots and partnerships with schools, NGOs and researchers. Open an issue or start a discussion here on GitHub.
 
 ---
 
-*Built on research by the [Institute for Strategic Dialogue](https://www.isdglobal.org) and [Educate Against Hate](https://www.educateagainsthate.com).*
+*Built on research by the [Institute for Strategic Dialogue](https://www.isdglobal.org) and [Educate Against Hate](https://www.educateagainsthate.com). Current context from [Movember, Inside the Manosphere (2026)](https://movember.com/news/inside-the-manosphere-a-world-first-look-at-what-young-men-actually-see-on-tiktok) and [The Grift Economy (Reset Tech and Equimundo, 2026)](https://www.equimundo.org/wp-content/uploads/2026/08/The-Grift-Economy.pdf).*
