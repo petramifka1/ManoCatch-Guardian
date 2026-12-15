@@ -5,7 +5,7 @@
 
 ## Watch the Demo
 
-<video src="https://github.com/user-attachments/assets/73742f8c-0d65-4bd0-b905-7936b81b5bc0" controls width="700"></video>
+https://github.com/user-attachments/assets/73742f8c-0d65-4bd0-b905-7936b81b5bc0
 
 ---
 
