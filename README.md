@@ -45,15 +45,22 @@ It doesn't block. It doesn't punish. It's a conversation guide, not a ban list.
 
 ## Built From Real Workshops
 
-The conversation guides use the same approach I teach parents in my workshops in Croatia:
+ManoCatch uses the same material as my free parents' workshop in Croatia, "Djeca, ekrani i algoritmi" (Kids, screens and algorithms), built with Seyi Akiwowo, based on her UK workshop for parents and kids. 80 parents signed up for the first one in December 2026. The Croatian numbers we used are hard to ignore (EU Kids Online, *Digitalno djetinjstvo u Hrvatskoj*, 2025):
 
-- **Look at the feed, not the kid.** The algorithm chose most of what he sees. Start there.
-- **Don't panic, don't mock.** If a boy feels laughed at, he goes back to the people online who take him seriously.
-- **Ask, then listen.** "What do you think of this guy?" works better than "Who is this idiot?"
-- **Explain the business.** Most of these influencers are selling something. Boys respond well to finding out they're the product.
-- **Watch it together.** Ten minutes of his feed with him, without judging, tells you more than any app.
+- 1 in 4 kids aged 10 to 16 got sexual messages online in the past year. In 2017 it was about 8%.
+- 79% used AI tools in the past month.
+- 46% of parents never talk with their kids about mistakes they make online.
 
-Parents don't need more fear. They need to know what they're looking at and what to say next. That's what the alerts are built to give them.
+What we teach parents, and what the alerts are built on:
+
+- **Like a frog in slowly heating water.** Video 1 is a gym tip. Video 20 is easy money. Video 140 is contempt for women. No single video looks dangerous. The whole system is.
+- **Tradwives for girls, the manosphere for boys.** Two sides of the same coin. Both tell kids what a "real" woman or man has to be.
+- **Know the words.** "Red pill" (woke up to the "truth"), "black pill" (no hope, it's all in your genes), plus algospeak like "unalive", "sewer slide" and "seggs" that kids use to get past filters. It's not always an alarm. Kids also use these words to talk about mental health and ask for help. But a parent has to recognise them.
+- **No apps, no bans, no drama.** Scroll together for 10 minutes ("What did your feed show you today?"). Reset the feed together. Promise there's no punishment for telling you. Look at your own phone first.
+- **Five principles instead of a list of bans:** control (you run the phone, not the other way round), dignity, boundaries, asking for help, and repair.
+- **Supervision isn't spying.** Tell your child what you're watching and why. Trust and clear rules work better than secret apps.
+
+That last point matters for ManoCatch too. It works best when your son knows it's there. The point is a conversation, not a trap.
 
 ---
 
@@ -105,7 +112,7 @@ Parents don't need more fear. They need to know what they're looking at and what
 
 ManoCatch Guardian v1 is a working Chrome extension proof of concept. Next:
 
-- Croatian language version, using what I've learned in my Croatian workshops
+- Croatian language version, with the vocabulary and examples from the Croatian workshops
 - Other harms beyond the manosphere, like trad wife content, which works the same way: no single post breaks a rule, the feed does the rest
 - Mobile coverage (iOS and Android)
 - Households with more than one child
