@@ -128,6 +128,12 @@ I'm Petra Mifka. I led Trust and Safety operations at Meta and TikTok. Now I wor
 
 ---
 
+## License
+
+Open source under the [MIT License](LICENSE). Use it, adapt it, build on it.
+
+---
+
 ## Get In Touch
 
 Open to pilots and partnerships with schools, NGOs and researchers. Open an issue or start a discussion here on GitHub.
